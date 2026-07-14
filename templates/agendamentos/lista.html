@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Agendamento</h2>
+
+    <a href="{% url 'agendamento_novo' %}" class="btn btn-success">
+        Novo Agendamento
+    </a>
+
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>Paciente</th>
+            <th>Data</th>
+            <th>Horario</th>
+            <th>Status</th>
+            <th></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for agendamento in agendamentos %}
+        <tr>
+
+            <td>{{ agendamento.paciente.nome }} {{ agendamento.paciente.sobrenome }}</td>
+            <td>{{ agendamento.data }}</td>
+            <td>{{ agendamento.horario }}</td>
+            <td>{{ agendamento.status }}</td>
+
+            <td>
+
+                <a class="btn btn-warning btn-sm" href="{% url 'agendamento_editar' agendamento.id %}">
+                    Editar
+                </a>
+
+                <a class="btn btn-danger btn-sm" href="{% url 'agendamento_excluir' agendamento.id %}">
+                    Excluir
+                </a>
+
+                {% if agendamento.status == "EM_ANDAMENTO" %}
+
+                <a class="btn btn-success btn-sm" href="{% url 'consulta_realizar' agendamento.id %}">
+                    Em andamento
+                </a>
+
+                {% else %}
+
+                <button class="btn btn-outline-success btn-sm" disabled>
+                    ✓ Concluído
+                </button>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="5">
+
+                Nenhum agendamento cadastrado.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

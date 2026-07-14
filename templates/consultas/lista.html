@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Consultas</h2>
+
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Profissional</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for consulta in consultas %}
+
+        <tr>
+
+            <td>
+                {{ consulta.agendamento.paciente.nome }}
+                {{ consulta.agendamento.paciente.sobrenome }}
+            </td>
+
+            <td>{{ consulta.agendamento.data }}</td>
+
+            <td>{{ consulta.agendamento.horario }}</td>
+
+            <td>{{ consulta.profissional.username }}</td>
+
+            <td>
+
+                {% if consulta.concluida %}
+                Concluída
+                {% else %}
+                Em andamento
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="{% url 'consulta_editar' consulta.id %}" class="btn btn-warning btn-sm">
+
+                    Abrir
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="6">
+
+                Nenhuma consulta cadastrada.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

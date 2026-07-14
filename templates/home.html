@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Página Inicial</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+
+        <a href="{% url 'pacientes_lista' %}" class="text-decoration-none">
+
+            <div class="card text-center shadow">
+
+                <div class="card-body">
+
+                    <h1>👤</h1>
+
+                    <h5>Gestão de Clientes</h5>
+
+                </div>
+
+            </div>
+
+        </a>
+        <a href="{% url 'agendamentos_lista' %}" class="text-decoration-none">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h1>📅</h1>
+
+                <h5>Agendamentos</h5>
+
+            </div>
+
+        </div>
+
+    </a>
+    <a href="{% url 'consultas_lista' %}" class="text-decoration-none">
+
+        <div class="card text-center shadow">
+
+            <div class="card-body">
+
+                <h1>🩺</h1>
+
+                <h5>Consultas</h5>
+
+            </div>
+
+        </div>
+
+    </a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Deseja realmente excluir este agendamento?</h3>
+
+<p>
+
+<strong>{{ object }}</strong>
+
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button class="btn btn-danger">
+
+        Confirmar
+
+    </button>
+
+    <a href="{% url 'agendamentos_lista' %}" class="btn btn-secondary">
+
+        Cancelar
+
+    </a>
+
+</form>
+
+{% endblock %}

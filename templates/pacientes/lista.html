@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Pacientes</h2>
+
+    <a href="{% url 'paciente_novo' %}" class="btn btn-success">
+        Novo Paciente
+    </a>
+
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>WhatsApp</th>
+            <th></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for paciente in pacientes %}
+
+        <tr>
+
+            <td>{{ paciente.nome }} {{ paciente.sobrenome }}</td>
+
+            <td>{{ paciente.cpf }}</td>
+
+            <td>
+
+                <a href="https://api.whatsapp.com/send/?phone=55{{ paciente.whatsapp }}" target="_blank">
+
+                    {{ paciente.whatsapp }}
+
+                </a>
+
+            </td>
+
+            <td>
+
+                <a class="btn btn-warning btn-sm" href="{% url 'paciente_editar' paciente.id %}">
+
+                    Editar
+
+                </a>
+
+                <a class="btn btn-danger btn-sm" href="{% url 'paciente_excluir' paciente.id %}">
+
+                    Excluir
+
+                </a>
+
+            </td>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+
+                Nenhum paciente cadastrado.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
